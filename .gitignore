@@ -1,0 +1,6 @@
+# WiFi password lives here. Never commit it.
+secrets.h
+
+build/
+.DS_Store
+Thumbs.db
