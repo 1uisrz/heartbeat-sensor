@@ -8,6 +8,7 @@
 //You get each pins value with position and counting starting at 0 for loop
 int ledPins[] = { 21, 47, 38, 39, 40, 41 };
 int knobPin = 1; // the pin the knob is wired to which is 1 (never changes)
+int buzzerPin = 42;
 
 
 void setup() {
@@ -18,6 +19,8 @@ void setup() {
   for (int i = 0; i < 6; i++) {  // how many times to repeat
     pinMode(ledPins[i], OUTPUT);
   }
+  pinMode(buzzerPin, OUTPUT);
+  tone(buzzerPin, 1000, 200);
 }
 
 
@@ -28,7 +31,7 @@ void loop() {
 Serial.println(knobValue); 
   for (int i = 0; i <= 5; i++) {
     digitalWrite(ledPins[i], HIGH);
-    delay(150); //(how long each LED stays on in m/s)
+    delay(150); //(how long each LED stays on in ms)
     digitalWrite(ledPins[i], LOW);
   }
 }
