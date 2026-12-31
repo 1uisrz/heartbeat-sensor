@@ -30,6 +30,8 @@ void loop() {
   knobValue = analogRead(knobPin);  //how far the knob is turned right now, from 0 to 4095 ( new reading each time loop is ran)
   Serial.println(knobValue);
   int barsOn = map(knobValue, 0, 4095, 0, 6);
+  int waitTime = map(knobValue, 0, 4095, 1000, 150);
+  int pitch = map(knobValue, 0, 4095, 600, 1500);
   for (int i = 0; i <= 5; i++) {
     if (i < barsOn) {
       digitalWrite(ledPins[i], HIGH);
@@ -39,5 +41,6 @@ void loop() {
       // turns LED off
     }
   }
-  delay(50);
+  tone(buzzerPin, pitch, 50);
+  delay(waitTime);
 }
