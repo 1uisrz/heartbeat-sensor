@@ -6,8 +6,8 @@ It tracks movement. It does not measure heartbeats.
 
 ## Status
 
-- [ ] LED bar
-- [ ] Knob
+- [x] LED bar
+- [x] Knob
 - [ ] Buzzer
 - [ ] Beeps follow a level from 0 to 1
 - [ ] Radar
