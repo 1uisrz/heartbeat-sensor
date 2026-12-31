@@ -7,7 +7,7 @@
 // Step 1: put the LED bar pins in an array here
 //You get each pins value with position and counting starting at 0 for loop
 int ledPins[] = { 21, 47, 38, 39, 40, 41 };
-int knobPin = 1; // the pin the knob is wired to which is 1 (never changes)
+int knobPin = 1;  // the pin the knob is wired to which is 1 (never changes)
 int buzzerPin = 42;
 
 
@@ -27,11 +27,17 @@ void setup() {
 void loop() {
   // Step 1: turn on one LED, wait, turn it off, move to the next
   int knobValue;
-  knobValue = analogRead(knobPin); //how far the knob is turned right now, from 0 to 4095 ( new reading each time loop is ran)
-Serial.println(knobValue); 
+  knobValue = analogRead(knobPin);  //how far the knob is turned right now, from 0 to 4095 ( new reading each time loop is ran)
+  Serial.println(knobValue);
+  int barsOn = map(knobValue, 0, 4095, 0, 6);
   for (int i = 0; i <= 5; i++) {
-    digitalWrite(ledPins[i], HIGH);
-    delay(150); //(how long each LED stays on in ms)
-    digitalWrite(ledPins[i], LOW);
+    if (i < barsOn) {
+      digitalWrite(ledPins[i], HIGH);
+      //turns LED on
+    } else {
+      digitalWrite(ledPins[i], LOW);
+      // turns LED off
+    }
   }
+  delay(50);
 }
