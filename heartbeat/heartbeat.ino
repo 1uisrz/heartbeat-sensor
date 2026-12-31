@@ -23,7 +23,8 @@ void setup() {
 
 void loop() {
   // Step 1: turn on one LED, wait, turn it off, move to the next
-  int knobValue; //how far the knob is turned right now, from 0 to 4095 ( new reading each time loop is ran)
+  int knobValue;
+  knobValue = analogRead(knobPin); //how far the knob is turned right now, from 0 to 4095 ( new reading each time loop is ran)
 Serial.println(knobValue); 
   for (int i = 0; i <= 5; i++) {
     digitalWrite(ledPins[i], HIGH);
