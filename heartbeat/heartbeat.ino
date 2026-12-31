@@ -9,6 +9,7 @@
 int ledPins[] = { 21, 47, 38, 39, 40, 41 };
 int knobPin = 1;  // the pin the knob is wired to which is 1 (never changes)
 int buzzerPin = 42;
+unsigned long lastBeep = 0;
 
 
 void setup() {
@@ -41,6 +42,12 @@ void loop() {
       // turns LED off
     }
   }
-  tone(buzzerPin, pitch, 50);
-  delay(waitTime);
+  if (millis() - lastBeep >= waitTime) {
+    tone(buzzerPin, pitch, 50);
+    lastBeep = millis();
+
+    //plays the beep
+    // sets lastBeep to current time
+  }
+  delay(20);
 }
